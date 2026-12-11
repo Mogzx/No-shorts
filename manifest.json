@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "No Shorts - شيل الشورتس",
+  "version": "1.0.0",
+  "description": "Removes YouTube Shorts everywhere and blocks Shorts pages before they load, so no data is wasted.",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "block_shorts", "enabled": true, "path": "rules.json" }]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": { "128": "icons/icon128.png" }
+}
